@@ -7,8 +7,8 @@
 #include <Adafruit_SSD1306.h>
 
 // WiFi Configuration
-const char* ssid = "akib";
-const char* password = "0123456789";
+const char* ssid = "YOUR_WIFI_NAME";
+const char* password = "YOUR_WIFI_PASSWORD";
 
 // Server URLs
 const char* serverURL = "https://power-consumption-dashboard.up.railway.app/api/data";

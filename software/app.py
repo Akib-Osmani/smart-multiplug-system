@@ -9,7 +9,7 @@ import os
 
 # Flask application initialization
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'smart_multiplug_secret_key'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', os.urandom(24).hex())
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///multiplug.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
