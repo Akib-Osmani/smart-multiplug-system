@@ -8,8 +8,8 @@
 #include <ArduinoJson.h>
  
 // ---------- WiFi Configuration ----------
-const char* ssid = "Swadhin";
-const char* password = "Swadhin@aiub";
+const char* ssid = "YOUR_WIFI_NAME";
+const char* password = "YOUR_WIFI_PASSWORD";
  
 // ---------- Server URLs ----------
 const char* serverURL = "https://power-consumption-dashboard.up.railway.app/api/data";

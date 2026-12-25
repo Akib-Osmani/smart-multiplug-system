@@ -753,8 +753,8 @@ app.post('/api/toggle', (req, res) => {
     
     // Update database with both relay state and status
     db.run(`UPDATE realtime_data SET relay_state = ?, status = ? WHERE port = ?`, 
-           [newState, newStatus, port], (err) => {
-      if (err) {
+           [newState, newStatus, port], function (err) {
+      if (err || this.changes === 0) { // no row yet for this port
         console.log(`No existing record for port ${port}, creating new one`);
         db.run(`INSERT OR REPLACE INTO realtime_data (port, voltage, current, power, status, relay_state) 
                 VALUES (?, 0, 0, 0, ?, ?)`, 
